@@ -1,0 +1,29 @@
+services:
+  matter-virtual-switch:
+    container_name: virtual-switch
+    image: stakach/matter-virtual-switch:latest
+    # build: .
+    network_mode: host
+    restart: unless-stopped
+    user: "${MATTER_UID:-1000}:${MATTER_GID:-1000}"
+    environment:
+      MATTER_PORT: "${MATTER_PORT:-5540}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+    # at most 5 MB of output, servers often run from SD cards
+    logging:
+      driver: local
+      options:
+        max-size: "2500k"
+        max-file: "2"
+    volumes:
+      - type: bind
+        source: ./config.yaml
+        target: /app/config.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./matter-data
+        target: /data
+        bind:
+          create_host_path: false

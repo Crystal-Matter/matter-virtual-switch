@@ -1,0 +1,3 @@
+switch:
+  - id: "virtual-switch"
+    name: "Virtual Switch"

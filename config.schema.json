@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Virtual switches",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "switch"
+  ],
+  "properties": {
+    "switch": {
+      "title": "Switches",
+      "description": "Each switch becomes a Matter on/off plug that keeps its state across restarts",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "title": "ID",
+            "description": "Identifies the switch to home apps and is never shown. Lower case letters, digits, '_' or '-'. Keep it the same when you rename the switch, a new ID is a new switch",
+            "type": "string",
+            "pattern": "^[a-z0-9_-]{1,32}$"
+          },
+          "name": {
+            "title": "Name",
+            "description": "Shown in home apps, at most 32 bytes. It can be changed at any time",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        }
+      }
+    }
+  }
+}

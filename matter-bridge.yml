@@ -1,0 +1,15 @@
+# Describes the bridge to matter-manager, https://github.com/Crystal-Matter/matter-manager
+name: matter-virtual-switch
+title: Virtual switches
+description: On/off switches that exist only in the bridge, for home automations to set and read
+image: stakach/matter-virtual-switch:latest
+compose: docker-compose.yml
+service: matter-virtual-switch
+config:
+  file: config.yaml
+  example: config.example.yaml
+  schema: config.schema.json
+storage: matter-data
+matter:
+  port_env: MATTER_PORT
+  default_port: 5540
