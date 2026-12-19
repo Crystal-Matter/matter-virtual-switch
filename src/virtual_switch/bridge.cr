@@ -11,6 +11,9 @@ module VirtualSwitch
     # features or fixed attributes, so controllers read the bridge again
     STRUCTURE_REVISION = 1
 
+    # Matter::Device has a Log of its own, which this class would otherwise use
+    private Log = VirtualSwitch::Log
+
     private alias Info = Matter::Cluster::BridgedDeviceBasicInformation
     private alias OnOff = Matter::Cluster::OnOff
     private record Identity, discriminator : UInt16, pin : UInt32, unique_id : String
@@ -156,7 +159,7 @@ module VirtualSwitch
     private def bind_switch(endpoint : Matter::Endpoint, info : Info, entry : SwitchConfig) : Nil
       info.node_label = entry.name
       switch = endpoint.get_cluster!(OnOff)
-      description = "#{entry.id} #{entry.name.inspect} (Matter endpoint #{endpoint.endpoint_id})"
+      description = "#{entry.id} #{entry.name.inspect} (Matter endpoint #{endpoint.endpoint_id.number})"
       switch.on_state_changed { |state| Log.info { "Switch #{description} turned #{state ? "on" : "off"}" } }
       Log.info { "Configured switch #{description}, currently #{switch.on_off? ? "on" : "off"}" }
     end
